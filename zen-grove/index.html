@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zen Grove | Bonsai Trees</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;700&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --zen-black: #1a1a1a;
+            --zen-green: #2d5a27;
+            --zen-light-green: #4a7c3f;
+            --zen-cream: #f5f0e6;
+            --zen-brown: #5c4033;
+            --zen-gold: #c9a227;
+            --zen-stone: #8b8b8b;
+        }
+
+        body {
+            font-family: 'Zen Kaku Gothic New', sans-serif;
+            background: var(--zen-cream);
+            color: var(--zen-black);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Noto Serif JP', serif;
+        }
+
+        /* Navbar */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            background: var(--zen-black);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .brand-icon {
+            font-size: 1.75rem;
+        }
+
+        .brand-name {
+            font-family: 'Noto Serif JP', serif;
+            font-size: 1.5rem;
+            color: var(--zen-cream);
+        }
+
+        .brand-jp {
+            font-size: 0.9rem;
+            color: var(--zen-gold);
+            margin-left: 0.5rem;
+        }
+
+        .cart-btn {
+            background: var(--zen-green);
+            border: none;
+            color: var(--zen-cream);
+            padding: 0.5rem 1.25rem;
+            border-radius: 3px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .cart-btn:hover {
+            background: var(--zen-light-green);
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 8rem 5% 4rem;
+            background: linear-gradient(180deg, var(--zen-black) 0%, #2a2a2a 100%);
+            position: relative;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 100px;
+            background: linear-gradient(180deg, transparent, var(--zen-cream));
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            color: var(--zen-cream);
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-jp {
+            font-size: 1.5rem;
+            color: var(--zen-gold);
+            margin-bottom: 1.5rem;
+            letter-spacing: 0.5rem;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: #aaa;
+            max-width: 500px;
+            margin: 0 auto 2rem;
+        }
+
+        .bonsai-art {
+            font-size: 8rem;
+            margin-bottom: 2rem;
+            display: block;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            background: transparent;
+            color: var(--zen-cream);
+            padding: 1rem 2.5rem;
+            border: 2px solid var(--zen-gold);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            letter-spacing: 2px;
+        }
+
+        .cta-btn:hover {
+            background: var(--zen-gold);
+            color: var(--zen-black);
+        }
+
+        /* Philosophy Section */
+        .philosophy {
+            padding: 5rem 5%;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .philosophy h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--zen-green);
+        }
+
+        .philosophy p {
+            color: #555;
+            font-size: 1.1rem;
+        }
+
+        .enso {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            opacity: 0.3;
+        }
+
+        /* Bonsai Grid */
+        .bonsai-section {
+            padding: 4rem 5%;
+            background: white;
+        }
+
+        .bonsai-section h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 0.5rem;
+            color: var(--zen-black);
+        }
+
+        .section-jp {
+            text-align: center;
+            color: var(--zen-gold);
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+        }
+
+        .bonsai-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .bonsai-card {
+            background: var(--zen-cream);
+            border-radius: 5px;
+            overflow: hidden;
+            transition: all 0.3s;
+            border: 1px solid #ddd;
+        }
+
+        .bonsai-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .bonsai-image {
+            height: 200px;
+            background: linear-gradient(135deg, #e8e4db 0%, #d4cfc4 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            position: relative;
+        }
+
+        .bonsai-age {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--zen-brown);
+            color: var(--zen-cream);
+            padding: 0.25rem 0.75rem;
+            border-radius: 3px;
+            font-size: 0.8rem;
+        }
+
+        .bonsai-info {
+            padding: 1.5rem;
+        }
+
+        .bonsai-name {
+            font-size: 1.5rem;
+            margin-bottom: 0.25rem;
+            color: var(--zen-black);
+        }
+
+        .bonsai-species {
+            color: var(--zen-green);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            font-style: italic;
+        }
+
+        .bonsai-meta {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .bonsai-style, .bonsai-height {
+            font-size: 0.85rem;
+            color: #666;
+        }
+
+        .care-level {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 3px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            margin-bottom: 0.75rem;
+        }
+
+        .care-level.beginner {
+            background: #c8e6c9;
+            color: #2e7d32;
+        }
+
+        .care-level.intermediate {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .care-level.advanced {
+            background: #ffcdd2;
+            color: #c62828;
+        }
+
+        .bonsai-description {
+            color: #555;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .bonsai-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            border-top: 1px solid #ddd;
+        }
+
+        .bonsai-price {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--zen-brown);
+        }
+
+        .add-btn {
+            background: var(--zen-green);
+            border: none;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 3px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .add-btn:hover {
+            background: var(--zen-light-green);
+        }
+
+        /* Care Guide */
+        .care-section {
+            padding: 5rem 5%;
+            background: var(--zen-black);
+            color: var(--zen-cream);
+        }
+
+        .care-section h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .care-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .care-item {
+            text-align: center;
+        }
+
+        .care-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .care-item h3 {
+            color: var(--zen-gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .care-item p {
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+
+        /* Footer */
+        footer {
+            background: #111;
+            padding: 2rem;
+            text-align: center;
+            color: #666;
+        }
+
+        /* Cart Sidebar */
+        .cart-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 150;
+            display: none;
+        }
+
+        .cart-overlay.show {
+            display: block;
+        }
+
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 400px;
+            max-width: 100%;
+            height: 100vh;
+            background: var(--zen-cream);
+            z-index: 200;
+            transition: right 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-sidebar.show {
+            right: 0;
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem;
+            background: var(--zen-black);
+            color: var(--zen-cream);
+        }
+
+        .cart-header h3 {
+            font-family: 'Noto Serif JP', serif;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            color: var(--zen-cream);
+            font-size: 2rem;
+            cursor: pointer;
+        }
+
+        .cart-items {
+            flex: 1;
+            padding: 1rem;
+            overflow-y: auto;
+        }
+
+        .empty-cart {
+            text-align: center;
+            color: #888;
+            padding: 2rem;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: white;
+            border-radius: 5px;
+            margin-bottom: 0.5rem;
+            border: 1px solid #ddd;
+        }
+
+        .cart-item-tree {
+            font-size: 2rem;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-name {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .cart-item-species {
+            font-size: 0.8rem;
+            color: var(--zen-green);
+            font-style: italic;
+        }
+
+        .cart-item-price {
+            color: var(--zen-brown);
+            font-weight: 600;
+        }
+
+        .remove-btn {
+            background: none;
+            border: none;
+            color: #888;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .cart-footer {
+            padding: 1.5rem;
+            border-top: 1px solid #ddd;
+            background: white;
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            background: var(--zen-green);
+            border: none;
+            color: white;
+            padding: 1rem;
+            border-radius: 3px;
+            font-weight: 500;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--zen-black);
+            color: var(--zen-cream);
+            padding: 1rem 2rem;
+            border-radius: 3px;
+            z-index: 300;
+            opacity: 0;
+            transition: all 0.3s;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .bonsai-art {
+                font-size: 5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="brand">
+            <span class="brand-icon">🌳</span>
+            <span class="brand-name">Zen Grove</span>
+            <span class="brand-jp">禅の森</span>
+        </div>
+        <button class="cart-btn" onclick="toggleCart()">
+            🛒 <span id="cartCount">0</span>
+        </button>
+    </nav>
+
+    <header class="hero">
+        <div>
+            <span class="bonsai-art">🌳</span>
+            <h1>Zen Grove</h1>
+            <p class="hero-jp">盆栽 • BONSAI</p>
+            <p>Living art, cultivated over decades. Each tree tells a story of patience, dedication, and harmony with nature.</p>
+            <a href="#collection" class="cta-btn">VIEW COLLECTION</a>
+        </div>
+    </header>
+
+    <section class="philosophy">
+        <div class="enso">⭕</div>
+        <h2>The Way of Bonsai</h2>
+        <p>Bonsai is not merely horticulture—it is meditation in miniature. To care for a bonsai is to learn patience, presence, and the beauty of impermanence. Each pruning cut, each wire adjustment, each moment of contemplation brings you closer to understanding the tree, and yourself.</p>
+    </section>
+
+    <section id="collection" class="bonsai-section">
+        <h2>Our Collection</h2>
+        <p class="section-jp">当店のコレクション</p>
+
+        <div class="bonsai-grid" id="bonsaiGrid">
+            <!-- Bonsai cards will be loaded here -->
+        </div>
+    </section>
+
+    <section class="care-section">
+        <h2>Care Essentials</h2>
+        <div class="care-grid">
+            <div class="care-item">
+                <span class="care-icon">💧</span>
+                <h3>Watering</h3>
+                <p>Check soil daily. Water when slightly dry. Never let roots dry completely.</p>
+            </div>
+            <div class="care-item">
+                <span class="care-icon">☀️</span>
+                <h3>Sunlight</h3>
+                <p>Most bonsai need 5-6 hours of direct sunlight daily.</p>
+            </div>
+            <div class="care-item">
+                <span class="care-icon">✂️</span>
+                <h3>Pruning</h3>
+                <p>Regular pruning maintains shape and encourages back-budding.</p>
+            </div>
+            <div class="care-item">
+                <span class="care-icon">🌡️</span>
+                <h3>Temperature</h3>
+                <p>Protect from extreme temperatures. Most prefer 50-75°F.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>🌳 Zen Grove | Cultivating tranquility since 2015 🌳</p>
+    </footer>
+
+    <!-- Cart -->
+    <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+    <aside class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Your Selection</h3>
+            <button class="close-btn" onclick="toggleCart()">×</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <p class="empty-cart">Your selection is empty 🌳</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotal">$0.00</span>
+            </div>
+            <button class="checkout-btn">Complete Purchase</button>
+        </div>
+    </aside>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // Bonsai data (in production, this would come from Rust WASM)
+        const bonsais = [
+            { id: 1, name: "Ancient Pine", species: "Japanese Black Pine", age: 45, style: "Informal Upright", price: 1250.00, height: "24 inches", careLevel: "Advanced", description: "A masterpiece of patience. Dramatic deadwood features and powerful trunk." },
+            { id: 2, name: "Serene Maple", species: "Japanese Maple", age: 15, style: "Broom", price: 450.00, height: "18 inches", careLevel: "Intermediate", description: "Stunning autumn colors. Delicate ramification and elegant structure." },
+            { id: 3, name: "Windswept Juniper", species: "Shimpaku Juniper", age: 30, style: "Windswept", price: 890.00, height: "16 inches", careLevel: "Intermediate", description: "Tells the story of mountain winds. Dramatic movement and aged bark." },
+            { id: 4, name: "Cascade Elm", species: "Chinese Elm", age: 12, style: "Cascade", price: 320.00, height: "20 inches", careLevel: "Beginner", description: "Perfect for newcomers. Hardy, forgiving, and beautiful year-round." },
+            { id: 5, name: "Forest Grove", species: "Trident Maple", age: 20, style: "Forest", price: 780.00, height: "14 inches", careLevel: "Advanced", description: "Seven trees creating a miniature forest scene. Breathtaking composition." },
+            { id: 6, name: "Flowering Azalea", species: "Satsuki Azalea", age: 25, style: "Informal Upright", price: 550.00, height: "15 inches", careLevel: "Intermediate", description: "Explosion of pink blooms in spring. A seasonal showstopper." },
+            { id: 7, name: "Twisted Ficus", species: "Ficus Retusa", age: 8, style: "S-Curve", price: 180.00, height: "12 inches", careLevel: "Beginner", description: "Ideal indoor bonsai. Aerial roots and tropical character." },
+            { id: 8, name: "Literati Pine", species: "Japanese White Pine", age: 35, style: "Literati", price: 1100.00, height: "28 inches", careLevel: "Advanced", description: "Minimalist elegance. Sparse foliage, dramatic trunk line." },
+        ];
+
+        let cart = [];
+
+        // Render bonsai grid
+        function renderBonsais() {
+            const grid = document.getElementById('bonsaiGrid');
+            grid.innerHTML = bonsais.map(bonsai => `
+                <div class="bonsai-card">
+                    <div class="bonsai-image">
+                        🌳
+                        <span class="bonsai-age">${bonsai.age} years</span>
+                    </div>
+                    <div class="bonsai-info">
+                        <h3 class="bonsai-name">${bonsai.name}</h3>
+                        <p class="bonsai-species">${bonsai.species}</p>
+                        <div class="bonsai-meta">
+                            <span class="bonsai-style">${bonsai.style}</span>
+                            <span class="bonsai-height">${bonsai.height}</span>
+                        </div>
+                        <span class="care-level ${bonsai.careLevel.toLowerCase()}">${bonsai.careLevel}</span>
+                        <p class="bonsai-description">${bonsai.description}</p>
+                        <div class="bonsai-footer">
+                            <span class="bonsai-price">$${bonsai.price.toFixed(2)}</span>
+                            <button class="add-btn" onclick="addToCart(${bonsai.id})">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleCart() {
+            document.getElementById('cartSidebar').classList.toggle('show');
+            document.getElementById('cartOverlay').classList.toggle('show');
+        }
+
+        function addToCart(id) {
+            const bonsai = bonsais.find(b => b.id === id);
+            if (!cart.find(item => item.id === id)) {
+                cart.push(bonsai);
+                updateCart();
+                showToast(`${bonsai.name} added to selection 🌳`);
+            } else {
+                showToast('This tree is already in your selection');
+            }
+        }
+
+        function removeFromCart(id) {
+            cart = cart.filter(item => item.id !== id);
+            updateCart();
+        }
+
+        function updateCart() {
+            const cartItems = document.getElementById('cartItems');
+            const cartCount = document.getElementById('cartCount');
+            const cartTotal = document.getElementById('cartTotal');
+
+            const totalPrice = cart.reduce((sum, item) => sum + item.price, 0);
+
+            cartCount.textContent = cart.length;
+            cartTotal.textContent = `$${totalPrice.toFixed(2)}`;
+
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p class="empty-cart">Your selection is empty 🌳</p>';
+            } else {
+                cartItems.innerHTML = cart.map(item => `
+                    <div class="cart-item">
+                        <span class="cart-item-tree">🌳</span>
+                        <div class="cart-item-info">
+                            <span class="cart-item-name">${item.name}</span>
+                            <span class="cart-item-species">${item.species}</span>
+                            <span class="cart-item-price">$${item.price.toFixed(2)}</span>
+                        </div>
+                        <button class="remove-btn" onclick="removeFromCart(${item.id})">×</button>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        // Initialize
+        renderBonsais();
+    </script>
+</body>
+</html>

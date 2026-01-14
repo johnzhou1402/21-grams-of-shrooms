@@ -1,7 +1,9 @@
 {
   "permissions": {
     "allow": [
-      "Bash(open:*)"
+      "Bash(open:*)",
+      "Bash(git -C /Users/johnzhou/test/21-grams-of-shrooms add:*)",
+      "Bash(git -C /Users/johnzhou/test/21-grams-of-shrooms commit -m \"$\\(cat <<''EOF''\nAdd 6 quirky store apps in various frameworks\n\n- nonnas-kitchen: Italian cuisine \\(React + Vite\\)\n- tower-watch: National parks lookout towers \\(Vue.js\\)\n- clickety-clack: Vintage typewriters \\(Svelte\\)\n- inferno-sauce: Hot sauce emporium \\(Python Flask\\)\n- wax-nostalgic: Vinyl records \\(Go\\)\n- zen-grove: Bonsai trees \\(Rust + WASM\\)\n\nEach app features product grids, shopping carts, and unique theming.\n\nCo-Authored-By: Claude Opus 4.5 <noreply@anthropic.com>\nEOF\n\\)\")"
     ]
   }
 }

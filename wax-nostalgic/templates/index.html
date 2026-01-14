@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wax Nostalgic | Vinyl Records</title>
+    <link href="https://fonts.googleapis.com/css2?family=Righteous&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --vinyl-black: #1a1a1a;
+            --groove: #2d2d2d;
+            --label-red: #c41e3a;
+            --label-blue: #4169e1;
+            --cream: #f5f5dc;
+            --gold: #daa520;
+        }
+
+        body {
+            font-family: 'Work Sans', sans-serif;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: white;
+            min-height: 100vh;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Righteous', cursive;
+        }
+
+        /* Navbar */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .brand-icon {
+            font-size: 2rem;
+        }
+
+        .brand-name {
+            font-family: 'Righteous', cursive;
+            font-size: 1.5rem;
+            background: linear-gradient(90deg, var(--label-red), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .cart-btn {
+            background: var(--label-red);
+            border: none;
+            color: white;
+            padding: 0.5rem 1.25rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .cart-btn:hover {
+            background: #a01830;
+            transform: scale(1.05);
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 8rem 5% 4rem;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(90deg, var(--cream), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: #aaa;
+            margin-bottom: 2rem;
+            max-width: 500px;
+        }
+
+        .spinning-record {
+            font-size: 8rem;
+            display: block;
+            margin-bottom: 2rem;
+            animation: spin 8s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .cta-btn {
+            display: inline-block;
+            background: linear-gradient(90deg, var(--label-red), var(--label-blue));
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(196, 30, 58, 0.4);
+        }
+
+        /* Records Section */
+        .records-section {
+            padding: 4rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .records-section h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 0.5rem;
+            color: var(--cream);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #888;
+            margin-bottom: 3rem;
+        }
+
+        .filters {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: transparent;
+            border: 2px solid var(--groove);
+            color: #aaa;
+            padding: 0.5rem 1.25rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            border-color: var(--label-red);
+            color: white;
+        }
+
+        .records-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .record-card {
+            background: var(--groove);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .record-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+
+        .record-artwork {
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .vinyl-disc {
+            width: 150px;
+            height: 150px;
+            background: radial-gradient(circle, #333 20%, #111 21%, #111 40%, #222 41%, #222 60%, #111 61%);
+            border-radius: 50%;
+            position: relative;
+            transition: transform 0.3s;
+        }
+
+        .record-card:hover .vinyl-disc {
+            transform: rotate(45deg);
+        }
+
+        .vinyl-label {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .vinyl-hole {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: var(--groove);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .record-info {
+            padding: 1.5rem;
+        }
+
+        .record-artist {
+            color: var(--gold);
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .record-album {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .record-meta {
+            display: flex;
+            gap: 1rem;
+            font-size: 0.85rem;
+            color: #888;
+            margin-bottom: 0.5rem;
+        }
+
+        .record-genre {
+            display: inline-block;
+            background: var(--vinyl-black);
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .record-condition {
+            font-size: 0.85rem;
+            color: #4CAF50;
+            margin-bottom: 0.75rem;
+        }
+
+        .record-description {
+            font-size: 0.9rem;
+            color: #aaa;
+            margin-bottom: 1rem;
+        }
+
+        .record-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .record-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--cream);
+        }
+
+        .add-btn {
+            background: var(--label-red);
+            border: none;
+            color: white;
+            padding: 0.75rem 1.25rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .add-btn:hover {
+            background: #a01830;
+        }
+
+        /* About Section */
+        .about-section {
+            background: var(--vinyl-black);
+            padding: 4rem 5%;
+            text-align: center;
+        }
+
+        .about-section h2 {
+            font-size: 2.5rem;
+            color: var(--cream);
+            margin-bottom: 1rem;
+        }
+
+        .about-section p {
+            color: #aaa;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            font-size: 1.1rem;
+        }
+
+        .features {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .feature {
+            text-align: center;
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .feature p {
+            font-size: 0.9rem;
+            color: #888;
+        }
+
+        /* Footer */
+        footer {
+            background: #111;
+            padding: 2rem;
+            text-align: center;
+            color: #666;
+        }
+
+        /* Cart Sidebar */
+        .cart-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.7);
+            z-index: 150;
+            display: none;
+        }
+
+        .cart-overlay.show {
+            display: block;
+        }
+
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 400px;
+            max-width: 100%;
+            height: 100vh;
+            background: var(--groove);
+            z-index: 200;
+            transition: right 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-sidebar.show {
+            right: 0;
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem;
+            background: var(--label-red);
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+        }
+
+        .cart-items {
+            flex: 1;
+            padding: 1rem;
+            overflow-y: auto;
+        }
+
+        .empty-cart {
+            text-align: center;
+            color: #888;
+            padding: 2rem;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: var(--vinyl-black);
+            border-radius: 10px;
+            margin-bottom: 0.5rem;
+        }
+
+        .cart-item-vinyl {
+            font-size: 2rem;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-name {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .cart-item-artist {
+            font-size: 0.8rem;
+            color: var(--gold);
+        }
+
+        .cart-item-price {
+            color: var(--cream);
+            font-weight: 600;
+        }
+
+        .remove-btn {
+            background: none;
+            border: none;
+            color: #888;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .cart-footer {
+            padding: 1.5rem;
+            border-top: 1px solid var(--vinyl-black);
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            background: linear-gradient(90deg, var(--label-red), var(--label-blue));
+            border: none;
+            color: white;
+            padding: 1rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--groove);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            z-index: 300;
+            opacity: 0;
+            transition: all 0.3s;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .spinning-record {
+                font-size: 5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="brand">
+            <span class="brand-icon">💿</span>
+            <span class="brand-name">WAX NOSTALGIC</span>
+        </div>
+        <button class="cart-btn" onclick="toggleCart()">
+            🛒 <span id="cartCount">0</span>
+        </button>
+    </nav>
+
+    <header class="hero">
+        <div>
+            <span class="spinning-record">💿</span>
+            <h1>SPIN THE CLASSICS</h1>
+            <p>Curated vinyl records for discerning ears. Every groove tells a story.</p>
+            <a href="#records" class="cta-btn">Browse Collection</a>
+        </div>
+    </header>
+
+    <section id="records" class="records-section">
+        <h2>THE STACKS</h2>
+        <p class="section-subtitle">Hand-picked records, graded with care</p>
+
+        <div class="filters">
+            <button class="filter-btn active" onclick="filterRecords('all')">All</button>
+            <button class="filter-btn" onclick="filterRecords('Rock')">Rock</button>
+            <button class="filter-btn" onclick="filterRecords('Jazz')">Jazz</button>
+            <button class="filter-btn" onclick="filterRecords('Soul')">Soul</button>
+            <button class="filter-btn" onclick="filterRecords('Alternative')">Alternative</button>
+        </div>
+
+        <div class="records-grid" id="recordsGrid">
+            {{range .Records}}
+            <div class="record-card" data-genre="{{.Genre}}">
+                <div class="record-artwork" style="background: {{.Color}};">
+                    <div class="vinyl-disc">
+                        <div class="vinyl-label" style="background: linear-gradient(135deg, #c41e3a, #4169e1);"></div>
+                        <div class="vinyl-hole"></div>
+                    </div>
+                </div>
+                <div class="record-info">
+                    <p class="record-artist">{{.Artist}}</p>
+                    <h3 class="record-album">{{.Album}}</h3>
+                    <div class="record-meta">
+                        <span>{{.Year}}</span>
+                    </div>
+                    <span class="record-genre">{{.Genre}}</span>
+                    <p class="record-condition">{{.Condition}}</p>
+                    <p class="record-description">{{.Description}}</p>
+                    <div class="record-footer">
+                        <span class="record-price">${{printf "%.2f" .Price}}</span>
+                        <button class="add-btn" onclick="addToCart({{.ID}})">Add</button>
+                    </div>
+                </div>
+            </div>
+            {{end}}
+        </div>
+    </section>
+
+    <section class="about-section">
+        <h2>THE WAX NOSTALGIC WAY</h2>
+        <p>We believe in the ritual of vinyl. The careful removal from the sleeve. The gentle placement on the platter. The anticipation as the needle drops. This is music as it was meant to be experienced.</p>
+        <div class="features">
+            <div class="feature">
+                <span class="feature-icon">🔍</span>
+                <h3>Hand-Graded</h3>
+                <p>Every record inspected</p>
+            </div>
+            <div class="feature">
+                <span class="feature-icon">📦</span>
+                <h3>Safe Shipping</h3>
+                <p>Mailers that protect</p>
+            </div>
+            <div class="feature">
+                <span class="feature-icon">💯</span>
+                <h3>Satisfaction</h3>
+                <p>30-day returns</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>💿 Wax Nostalgic | Vinyl enthusiasts since 2019 💿</p>
+    </footer>
+
+    <!-- Cart -->
+    <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+    <aside class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Your Crate</h3>
+            <button class="close-btn" onclick="toggleCart()">×</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <p class="empty-cart">Your crate is empty 💿</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotal">$0.00</span>
+            </div>
+            <button class="checkout-btn">Checkout</button>
+        </div>
+    </aside>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        const records = [
+            {{range .Records}}
+            {id: {{.ID}}, artist: "{{.Artist}}", album: "{{.Album}}", price: {{.Price}}, genre: "{{.Genre}}"},
+            {{end}}
+        ];
+
+        let cart = [];
+
+        function toggleCart() {
+            document.getElementById('cartSidebar').classList.toggle('show');
+            document.getElementById('cartOverlay').classList.toggle('show');
+        }
+
+        function filterRecords(genre) {
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            document.querySelectorAll('.record-card').forEach(card => {
+                if (genre === 'all' || card.dataset.genre.includes(genre)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        function addToCart(id) {
+            const record = records.find(r => r.id === id);
+            const existing = cart.find(item => item.id === id);
+
+            if (existing) {
+                existing.quantity++;
+            } else {
+                cart.push({...record, quantity: 1});
+            }
+
+            updateCart();
+            showToast(`${record.album} added to crate! 💿`);
+        }
+
+        function removeFromCart(id) {
+            cart = cart.filter(item => item.id !== id);
+            updateCart();
+        }
+
+        function updateCart() {
+            const cartItems = document.getElementById('cartItems');
+            const cartCount = document.getElementById('cartCount');
+            const cartTotal = document.getElementById('cartTotal');
+
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+
+            cartCount.textContent = totalItems;
+            cartTotal.textContent = `$${totalPrice.toFixed(2)}`;
+
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p class="empty-cart">Your crate is empty 💿</p>';
+            } else {
+                cartItems.innerHTML = cart.map(item => `
+                    <div class="cart-item">
+                        <span class="cart-item-vinyl">💿</span>
+                        <div class="cart-item-info">
+                            <span class="cart-item-name">${item.album}</span>
+                            <span class="cart-item-artist">${item.artist}</span>
+                            <span class="cart-item-price">$${(item.price * item.quantity).toFixed(2)}</span>
+                        </div>
+                        <button class="remove-btn" onclick="removeFromCart(${item.id})">×</button>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+    </script>
+</body>
+</html>

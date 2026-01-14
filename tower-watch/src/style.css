@@ -1,0 +1,27 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --forest: #1B4332;
+  --forest-light: #2D6A4F;
+  --sky: #74C0FC;
+  --sunset: #FF6B35;
+  --wood: #8B5A2B;
+  --cream: #F5F5DC;
+  --rock: #6C757D;
+}
+
+body {
+  font-family: 'Source Sans Pro', sans-serif;
+  background: linear-gradient(180deg, var(--sky) 0%, #AED9E0 50%, var(--forest) 100%);
+  min-height: 100vh;
+  color: #333;
+}
+
+h1, h2, h3 {
+  font-family: 'Bebas Neue', sans-serif;
+  letter-spacing: 2px;
+}

@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inferno Sauce Co. | Hot Sauce Emporium</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --fire-red: #FF4136;
+            --fire-orange: #FF851B;
+            --fire-yellow: #FFDC00;
+            --dark: #1a1a1a;
+            --darker: #111;
+            --smoke: #2d2d2d;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background: var(--dark);
+            color: white;
+            min-height: 100vh;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Bangers', cursive;
+            letter-spacing: 2px;
+        }
+
+        /* Navbar */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            background: var(--darker);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            border-bottom: 3px solid var(--fire-red);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .brand-icon {
+            font-size: 2rem;
+        }
+
+        .brand-name {
+            font-family: 'Bangers', cursive;
+            font-size: 1.75rem;
+            color: var(--fire-orange);
+        }
+
+        .cart-btn {
+            background: linear-gradient(135deg, var(--fire-red), var(--fire-orange));
+            border: none;
+            color: white;
+            padding: 0.5rem 1.25rem;
+            border-radius: 5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .cart-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 8rem 5% 4rem;
+            background: linear-gradient(180deg, var(--darker) 0%, var(--dark) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 200px;
+            background: linear-gradient(180deg, transparent, rgba(255, 65, 54, 0.2));
+        }
+
+        .hero h1 {
+            font-size: 5rem;
+            background: linear-gradient(135deg, var(--fire-yellow), var(--fire-orange), var(--fire-red));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: #aaa;
+            margin-bottom: 2rem;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--fire-orange), var(--fire-red));
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255, 65, 54, 0.4);
+        }
+
+        .fire-emojis {
+            font-size: 4rem;
+            margin-top: 2rem;
+            animation: flicker 1.5s infinite alternate;
+        }
+
+        @keyframes flicker {
+            0% { opacity: 1; transform: scale(1); }
+            100% { opacity: 0.8; transform: scale(1.05); }
+        }
+
+        /* Heat Scale Legend */
+        .heat-legend {
+            background: var(--smoke);
+            padding: 2rem 5%;
+            text-align: center;
+        }
+
+        .heat-legend h2 {
+            color: var(--fire-orange);
+            margin-bottom: 1rem;
+        }
+
+        .heat-bar {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .heat-level {
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        /* Sauces Grid */
+        .sauces-section {
+            padding: 4rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .sauces-section h2 {
+            font-size: 3rem;
+            text-align: center;
+            color: var(--fire-orange);
+            margin-bottom: 2rem;
+        }
+
+        .sauces-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .sauce-card {
+            background: var(--smoke);
+            border-radius: 15px;
+            padding: 1.5rem;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .sauce-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--fire-orange);
+        }
+
+        .sauce-bottle {
+            font-size: 4rem;
+            text-align: center;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+        }
+
+        .sauce-name {
+            font-family: 'Bangers', cursive;
+            font-size: 1.5rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .sauce-origin {
+            color: #888;
+            font-size: 0.85rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .sauce-flavor {
+            color: var(--fire-yellow);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .sauce-description {
+            color: #aaa;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .heat-meter {
+            display: flex;
+            gap: 3px;
+            margin-bottom: 0.5rem;
+        }
+
+        .heat-pip {
+            width: 20px;
+            height: 8px;
+            background: #444;
+            border-radius: 2px;
+        }
+
+        .heat-pip.active {
+            background: linear-gradient(90deg, var(--fire-yellow), var(--fire-red));
+        }
+
+        .scoville {
+            font-size: 0.8rem;
+            color: #888;
+            margin-bottom: 1rem;
+        }
+
+        .sauce-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .sauce-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--fire-orange);
+        }
+
+        .add-btn {
+            background: linear-gradient(135deg, var(--fire-red), var(--fire-orange));
+            border: none;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .add-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* Warning Section */
+        .warning-section {
+            background: linear-gradient(135deg, var(--fire-red), var(--fire-orange));
+            padding: 3rem 5%;
+            text-align: center;
+        }
+
+        .warning-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .warning-section p {
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--darker);
+            padding: 2rem;
+            text-align: center;
+            color: #666;
+            border-top: 3px solid var(--fire-red);
+        }
+
+        /* Cart Sidebar */
+        .cart-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.7);
+            z-index: 150;
+            display: none;
+        }
+
+        .cart-overlay.show {
+            display: block;
+        }
+
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 400px;
+            max-width: 100%;
+            height: 100vh;
+            background: var(--smoke);
+            z-index: 200;
+            transition: right 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-sidebar.show {
+            right: 0;
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, var(--fire-red), var(--fire-orange));
+        }
+
+        .cart-header h3 {
+            font-family: 'Bangers', cursive;
+            font-size: 1.5rem;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+        }
+
+        .cart-items {
+            flex: 1;
+            padding: 1rem;
+            overflow-y: auto;
+        }
+
+        .empty-cart {
+            text-align: center;
+            color: #888;
+            padding: 2rem;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: var(--dark);
+            border-radius: 10px;
+            margin-bottom: 0.5rem;
+        }
+
+        .cart-item-bottle {
+            font-size: 2rem;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-name {
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        .cart-item-price {
+            color: var(--fire-orange);
+        }
+
+        .remove-btn {
+            background: none;
+            border: none;
+            color: #888;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .cart-footer {
+            padding: 1.5rem;
+            border-top: 2px solid var(--dark);
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            background: linear-gradient(135deg, var(--fire-red), var(--fire-orange));
+            border: none;
+            color: white;
+            padding: 1rem;
+            border-radius: 5px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--smoke);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 5px;
+            border-left: 4px solid var(--fire-orange);
+            z-index: 300;
+            opacity: 0;
+            transition: all 0.3s;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="brand">
+            <span class="brand-icon">🌶️</span>
+            <span class="brand-name">INFERNO SAUCE CO.</span>
+        </div>
+        <button class="cart-btn" onclick="toggleCart()">
+            🛒 <span id="cartCount">0</span>
+        </button>
+    </nav>
+
+    <header class="hero">
+        <div>
+            <h1>FEEL THE BURN</h1>
+            <p>Artisanal hot sauces for those who like it HOT. From mild warmth to face-melting heat.</p>
+            <a href="#sauces" class="cta-btn">Browse Sauces</a>
+            <div class="fire-emojis">🔥🌶️🔥</div>
+        </div>
+    </header>
+
+    <section class="heat-legend">
+        <h2>HEAT SCALE</h2>
+        <div class="heat-bar">
+            <span class="heat-level" style="background: #32CD32; color: #000;">1-2: Mild</span>
+            <span class="heat-level" style="background: #FFD700; color: #000;">3-4: Medium</span>
+            <span class="heat-level" style="background: #FF8C00; color: #000;">5-6: Hot</span>
+            <span class="heat-level" style="background: #FF4500;">7-8: Very Hot</span>
+            <span class="heat-level" style="background: #8B0000;">9-10: EXTREME</span>
+        </div>
+    </section>
+
+    <section id="sauces" class="sauces-section">
+        <h2>OUR ARSENAL</h2>
+        <div class="sauces-grid">
+            {% for sauce in sauces %}
+            <div class="sauce-card">
+                <div class="sauce-bottle" style="background: linear-gradient(135deg, {{ sauce.color }}22, {{ sauce.color }}44);">
+                    🍾
+                </div>
+                <h3 class="sauce-name">{{ sauce.name }}</h3>
+                <p class="sauce-origin">{{ sauce.origin }}</p>
+                <p class="sauce-flavor">{{ sauce.flavor }}</p>
+                <p class="sauce-description">{{ sauce.description }}</p>
+                <div class="heat-meter">
+                    {% for i in range(10) %}
+                    <div class="heat-pip {% if i < sauce.heat %}active{% endif %}"></div>
+                    {% endfor %}
+                </div>
+                <p class="scoville">{{ "{:,}".format(sauce.scoville) }} SHU</p>
+                <div class="sauce-footer">
+                    <span class="sauce-price">${{ "%.2f"|format(sauce.price) }}</span>
+                    <button class="add-btn" onclick="addToCart({{ sauce.id }})">Add to Cart</button>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="warning-section">
+        <h2>⚠️ HEAT WARNING ⚠️</h2>
+        <p>Our extreme sauces (9-10) are not for the faint of heart. We recommend starting slow. Inferno Sauce Co. is not responsible for spontaneous combustion.</p>
+    </section>
+
+    <footer>
+        <p>🔥 Inferno Sauce Co. | Bringing the heat since 2018 🔥</p>
+    </footer>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+    <aside class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <button class="close-btn" onclick="toggleCart()">×</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <p class="empty-cart">Your cart is empty 🌶️</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotal">$0.00</span>
+            </div>
+            <button class="checkout-btn">Checkout</button>
+        </div>
+    </aside>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        const sauces = {{ sauces | tojson }};
+        let cart = [];
+
+        function toggleCart() {
+            document.getElementById('cartSidebar').classList.toggle('show');
+            document.getElementById('cartOverlay').classList.toggle('show');
+        }
+
+        function addToCart(id) {
+            const sauce = sauces.find(s => s.id === id);
+            const existing = cart.find(item => item.id === id);
+
+            if (existing) {
+                existing.quantity++;
+            } else {
+                cart.push({...sauce, quantity: 1});
+            }
+
+            updateCart();
+            showToast(`${sauce.name} added! 🔥`);
+        }
+
+        function removeFromCart(id) {
+            cart = cart.filter(item => item.id !== id);
+            updateCart();
+        }
+
+        function updateCart() {
+            const cartItems = document.getElementById('cartItems');
+            const cartCount = document.getElementById('cartCount');
+            const cartTotal = document.getElementById('cartTotal');
+
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+
+            cartCount.textContent = totalItems;
+            cartTotal.textContent = `$${totalPrice.toFixed(2)}`;
+
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p class="empty-cart">Your cart is empty 🌶️</p>';
+            } else {
+                cartItems.innerHTML = cart.map(item => `
+                    <div class="cart-item">
+                        <span class="cart-item-bottle">🍾</span>
+                        <div class="cart-item-info">
+                            <span class="cart-item-name">${item.name}</span>
+                            <span class="cart-item-price">$${(item.price * item.quantity).toFixed(2)} (x${item.quantity})</span>
+                        </div>
+                        <button class="remove-btn" onclick="removeFromCart(${item.id})">×</button>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+    </script>
+</body>
+</html>
