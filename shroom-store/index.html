@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>21 Grams of Shrooms | Gourmet Mushroom Store</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">
+            <span class="logo">🍄</span>
+            <span class="brand-name">21 Grams of Shrooms</span>
+        </div>
+        <div class="nav-links">
+            <a href="#products">Shop</a>
+            <a href="#about">About</a>
+            <a href="#benefits">Benefits</a>
+        </div>
+        <button class="cart-btn" onclick="toggleCart()">
+            <span>🛒</span>
+            <span class="cart-count" id="cartCount">0</span>
+        </button>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Elevate Your Cuisine</h1>
+            <p>Premium gourmet mushrooms, delivered fresh to your door. From forest to table in 24 hours.</p>
+            <a href="#products" class="cta-btn">Explore Collection</a>
+        </div>
+        <div class="hero-visual">
+            <div class="floating-shroom s1">🍄</div>
+            <div class="floating-shroom s2">🍄</div>
+            <div class="floating-shroom s3">🍄</div>
+        </div>
+    </header>
+
+    <section id="products" class="products-section">
+        <h2>Our Collection</h2>
+        <p class="section-subtitle">Hand-picked, sustainably grown, absolutely magical</p>
+
+        <div class="products-grid" id="productsGrid">
+            <!-- Products will be injected by JS -->
+        </div>
+    </section>
+
+    <section id="benefits" class="benefits-section">
+        <h2>Why Choose Our Shrooms?</h2>
+        <div class="benefits-grid">
+            <div class="benefit-card">
+                <span class="benefit-icon">🌱</span>
+                <h3>Organic & Sustainable</h3>
+                <p>Grown without pesticides in our climate-controlled facilities</p>
+            </div>
+            <div class="benefit-card">
+                <span class="benefit-icon">⚡</span>
+                <h3>Same-Day Harvest</h3>
+                <p>Picked fresh the day we ship for maximum flavor</p>
+            </div>
+            <div class="benefit-card">
+                <span class="benefit-icon">🧬</span>
+                <h3>Nutrient Dense</h3>
+                <p>Packed with vitamins, minerals, and adaptogens</p>
+            </div>
+            <div class="benefit-card">
+                <span class="benefit-icon">👨‍🍳</span>
+                <h3>Chef Approved</h3>
+                <p>Trusted by Michelin-star restaurants worldwide</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about-section">
+        <div class="about-content">
+            <h2>Our Story</h2>
+            <p>Started in a small basement in 2020, 21 Grams of Shrooms has grown into the premier destination for gourmet mushroom enthusiasts. We believe in the transformative power of fungi—not just for your palate, but for the planet.</p>
+            <p>Every mushroom we sell is grown with intention, harvested with care, and delivered with love.</p>
+        </div>
+        <div class="about-stats">
+            <div class="stat">
+                <span class="stat-number">50k+</span>
+                <span class="stat-label">Happy Customers</span>
+            </div>
+            <div class="stat">
+                <span class="stat-number">12</span>
+                <span class="stat-label">Varieties</span>
+            </div>
+            <div class="stat">
+                <span class="stat-number">24hr</span>
+                <span class="stat-label">Farm to Door</span>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <span class="logo">🍄</span>
+                <span>21 Grams of Shrooms</span>
+            </div>
+            <p>&copy; 2024 All rights reserved. Stay spored, friends.</p>
+        </div>
+    </footer>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+    <aside class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <button onclick="toggleCart()" class="close-cart">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <!-- Cart items will be injected by JS -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotal">$0.00</span>
+            </div>
+            <button class="checkout-btn" onclick="checkout()">Checkout</button>
+        </div>
+    </aside>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
